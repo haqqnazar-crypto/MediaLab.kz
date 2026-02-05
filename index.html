@@ -1,0 +1,1583 @@
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediaLab — мұнда болашақ дыбысталады | №12 ЖОББМ</title>
+    <meta name="description" content="MediaLab — №12 мектептің радиосы мен газеті. Оқушылардың дауысы, шығармашылығы және медиа-сауаттылығы дамитын алаң.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Manrope:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Brand Colors */
+            --blue-primary: #2E5C8A;
+            --red-accent: #C00000;
+            --white: #FFFFFF;
+            --yellow-accent: #FFD700;
+            --light-blue: #87CEEB;
+            --dark: #1a1a2e;
+            --gray: #666666;
+            
+            /* Typography */
+            --font-display: 'Playfair Display', serif;
+            --font-body: 'Manrope', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--dark);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--blue-primary);
+            border-radius: 6px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--red-accent);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 2px solid var(--blue-primary);
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--white);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--blue-primary), var(--light-blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--red-accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--yellow-accent);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero-background {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--blue-primary) 100%);
+            z-index: 0;
+        }
+
+        .hero-pattern {
+            position: absolute;
+            inset: 0;
+            opacity: 0.1;
+            background-image: 
+                repeating-linear-gradient(45deg, transparent, transparent 35px, var(--white) 35px, var(--white) 36px),
+                repeating-linear-gradient(-45deg, transparent, transparent 35px, var(--white) 35px, var(--white) 36px);
+            z-index: 1;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            color: var(--yellow-accent);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+            animation: fadeIn 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--white), var(--light-blue), var(--yellow-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeIn 0.8s ease-out 0.4s both;
+        }
+
+        .hero-description {
+            font-size: 1.4rem;
+            color: var(--white);
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            opacity: 0.9;
+            animation: fadeIn 0.8s ease-out 0.6s both;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeIn 0.8s ease-out 0.8s both;
+        }
+
+        .btn {
+            padding: 1.2rem 2.5rem;
+            font-family: var(--font-body);
+            font-weight: 700;
+            font-size: 1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+
+        .btn:hover::before {
+            transform: translateX(100%);
+        }
+
+        .btn-primary {
+            background: var(--red-accent);
+            color: var(--white);
+            box-shadow: 0 10px 30px rgba(192, 0, 0, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(192, 0, 0, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--dark);
+            transform: translateY(-3px);
+        }
+
+        .btn-tertiary {
+            background: var(--yellow-accent);
+            color: var(--dark);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+        }
+
+        .btn-tertiary:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.5);
+        }
+
+        /* Wave Divider */
+        .wave-divider {
+            position: relative;
+            width: 100%;
+            height: 100px;
+            background: var(--dark);
+        }
+
+        .wave-divider svg {
+            position: absolute;
+            top: -1px;
+            width: 100%;
+            height: 100px;
+        }
+
+        /* About Section */
+        .section {
+            padding: 8rem 2rem;
+            position: relative;
+        }
+
+        .section-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--red-accent);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 900;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+
+        .section-description {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Three Pillars */
+        .pillars {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 5rem;
+        }
+
+        .pillar-card {
+            background: linear-gradient(135deg, rgba(46, 92, 138, 0.2), rgba(26, 26, 46, 0.8));
+            border: 2px solid var(--blue-primary);
+            border-radius: 20px;
+            padding: 3rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pillar-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.1), transparent);
+            transition: all 0.6s ease;
+            opacity: 0;
+        }
+
+        .pillar-card:hover::before {
+            opacity: 1;
+            top: -25%;
+            right: -25%;
+        }
+
+        .pillar-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--red-accent);
+            box-shadow: 0 20px 60px rgba(192, 0, 0, 0.3);
+        }
+
+        .pillar-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .pillar-title {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--yellow-accent);
+            margin-bottom: 1rem;
+        }
+
+        .pillar-text {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.8;
+        }
+
+        /* Manifesto Section */
+        .manifesto {
+            background: linear-gradient(135deg, var(--blue-primary), var(--dark));
+            padding: 8rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .manifesto::before {
+            content: '"';
+            position: absolute;
+            top: 5%;
+            left: 5%;
+            font-size: 30rem;
+            font-family: var(--font-display);
+            color: rgba(255, 255, 255, 0.03);
+            line-height: 1;
+        }
+
+        .manifesto-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .manifesto-quote {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 700;
+            line-height: 1.4;
+            color: var(--white);
+            text-align: center;
+            margin-bottom: 3rem;
+            font-style: italic;
+        }
+
+        .manifesto-author {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--yellow-accent);
+            font-weight: 600;
+        }
+
+        /* Principles Grid */
+        .principles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 5rem;
+        }
+
+        .principle-card {
+            background: rgba(46, 92, 138, 0.15);
+            border-left: 4px solid var(--red-accent);
+            padding: 2rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .principle-card:hover {
+            background: rgba(46, 92, 138, 0.25);
+            transform: translateX(10px);
+            border-left-color: var(--yellow-accent);
+        }
+
+        .principle-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .principle-title {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        .principle-text {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Radio Section */
+        .radio-section {
+            background: var(--dark);
+            position: relative;
+        }
+
+        .audio-player {
+            background: linear-gradient(135deg, rgba(46, 92, 138, 0.3), rgba(26, 26, 46, 0.9));
+            border: 2px solid var(--blue-primary);
+            border-radius: 30px;
+            padding: 3rem;
+            max-width: 800px;
+            margin: 3rem auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .player-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .player-title {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+
+        .player-date {
+            font-family: var(--font-mono);
+            color: var(--yellow-accent);
+            font-size: 0.9rem;
+        }
+
+        .player-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .play-button {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--red-accent);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--white);
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(192, 0, 0, 0.4);
+        }
+
+        .play-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(192, 0, 0, 0.6);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 1.5rem 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--red-accent), var(--yellow-accent));
+            width: 35%;
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        .time-display {
+            display: flex;
+            justify-content: space-between;
+            font-family: var(--font-mono);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.85rem;
+        }
+
+        /* Schedule */
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .schedule-card {
+            background: linear-gradient(135deg, rgba(192, 0, 0, 0.15), rgba(26, 26, 46, 0.9));
+            border: 2px solid var(--red-accent);
+            border-radius: 20px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .schedule-day {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--yellow-accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .schedule-time {
+            font-family: var(--font-mono);
+            font-size: 1.5rem;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+
+        .schedule-items {
+            list-style: none;
+        }
+
+        .schedule-items li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.9);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .schedule-items li:before {
+            content: '▸';
+            color: var(--red-accent);
+            font-weight: bold;
+        }
+
+        /* Newspaper Section */
+        .newspaper-section {
+            background: linear-gradient(180deg, var(--dark), var(--blue-primary));
+        }
+
+        .newspaper-showcase {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-top: 4rem;
+        }
+
+        .newspaper-cover {
+            position: relative;
+            aspect-ratio: 3/4;
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+            overflow: hidden;
+            transform: perspective(1000px) rotateY(-5deg);
+            transition: all 0.5s ease;
+        }
+
+        .newspaper-cover:hover {
+            transform: perspective(1000px) rotateY(0deg) scale(1.02);
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.8);
+        }
+
+        .cover-header {
+            background: var(--blue-primary);
+            color: var(--white);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .cover-logo {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+        }
+
+        .cover-issue {
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .cover-image {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, var(--light-blue), var(--blue-primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+        }
+
+        .cover-headlines {
+            padding: 2rem;
+            color: var(--dark);
+        }
+
+        .cover-headline {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .newspaper-info {
+            color: var(--white);
+        }
+
+        .info-title {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 1.5rem;
+        }
+
+        .categories-list {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .categories-list li {
+            padding: 1rem;
+            margin-bottom: 0.8rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-left: 4px solid var(--yellow-accent);
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .categories-list li:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateX(10px);
+        }
+
+        /* Team Section */
+        .team-section {
+            background: var(--dark);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            margin-top: 5rem;
+        }
+
+        .team-card {
+            background: linear-gradient(135deg, rgba(46, 92, 138, 0.2), rgba(26, 26, 46, 0.9));
+            border: 2px solid var(--blue-primary);
+            border-radius: 20px;
+            padding: 0;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--red-accent);
+            box-shadow: 0 20px 60px rgba(192, 0, 0, 0.3);
+        }
+
+        .team-avatar {
+            width: 100%;
+            height: 280px;
+            background: linear-gradient(135deg, var(--blue-primary), var(--light-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .team-avatar::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+
+        .team-card:hover .team-avatar::after {
+            transform: translateX(100%);
+        }
+
+        .team-info {
+            padding: 2rem;
+        }
+
+        .team-name {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+
+        .team-role {
+            color: var(--yellow-accent);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .team-class {
+            font-family: var(--font-mono);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.85rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--red-accent), var(--blue-primary));
+            padding: 8rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>');
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            from {
+                transform: translateY(0);
+            }
+            to {
+                transform: translateY(-100px);
+            }
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 900;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-text {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 3rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #0d0d1a;
+            color: var(--white);
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--yellow-accent);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--yellow-accent);
+            padding-left: 10px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--blue-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background: var(--red-accent);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .pillars,
+            .principles-grid,
+            .schedule-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .newspaper-showcase {
+                grid-template-columns: 1fr;
+            }
+
+            .team-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+
+            .section {
+                padding: 4rem 1.5rem;
+            }
+        }
+
+        /* Scroll Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Loading Animation */
+        .loading-overlay {
+            position: fixed;
+            inset: 0;
+            background: var(--dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader {
+            width: 80px;
+            height: 80px;
+            border: 4px solid var(--blue-primary);
+            border-top-color: var(--red-accent);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <span class="logo-icon">🎙️</span>
+                MediaLab
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Басты</a></li>
+                <li><a href="#about">Біз туралы</a></li>
+                <li><a href="#radio">Радио</a></li>
+                <li><a href="#newspaper">Газет</a></li>
+                <li><a href="#team">Команда</a></li>
+                <li><a href="#contact">Байланыс</a></li>
+            </ul>
+            <button class="mobile-menu-toggle">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background"></div>
+        <div class="hero-pattern"></div>
+        <div class="hero-content">
+            <div class="hero-subtitle">№12 ЖОББМ Медиа Орталығы</div>
+            <h1 class="hero-title">MediaLab — мұнда болашақ дыбысталады!</h1>
+            <p class="hero-description">
+                Оқушылардың дауысы мен шығармашылығы өрлейтін алаң. 
+                Радио, газет және медиа-білім бір жерде.
+            </p>
+            <div class="hero-cta">
+                <a href="#radio" class="btn btn-primary">🎙️ Радионы тыңдау</a>
+                <a href="#newspaper" class="btn btn-secondary">📰 Газетті оқу</a>
+                <a href="#team" class="btn btn-tertiary">✨ Командаға қосылу</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wave Divider -->
+    <div class="wave-divider">
+        <svg viewBox="0 0 1200 100" preserveAspectRatio="none">
+            <path d="M0,50 Q300,0 600,50 T1200,50 L1200,100 L0,100 Z" fill="#1a1a2e"/>
+        </svg>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <div class="section-tag">MediaLab туралы</div>
+                <h2 class="section-title">Біз кімбіз?</h2>
+                <p class="section-description">
+                    MediaLab — бұл оқушылардың дауысын естіту, медиа-сауаттылықты дамыту 
+                    және қауымдастықты біріктіру миссиясын атқаратын медиа орталығы.
+                </p>
+            </div>
+
+            <div class="pillars">
+                <div class="pillar-card fade-in">
+                    <span class="pillar-icon">🎤</span>
+                    <h3 class="pillar-title">ДАУЫС</h3>
+                    <p class="pillar-text">
+                        Әр оқушының пікірі естіледі. Біз радио мен газет арқылы мектеп 
+                        қауымдастығының дыбысымыз боламыз. Әр бала — талант, әр пікір — құнды.
+                    </p>
+                </div>
+                <div class="pillar-card fade-in" style="animation-delay: 0.2s;">
+                    <span class="pillar-icon">🎓</span>
+                    <h3 class="pillar-title">ДАҒДЫЛАР</h3>
+                    <p class="pillar-text">
+                        Журналистика, дизайн, факт-чекинг, көшбасшылық — XXI ғасырға қажетті 
+                        дағдыларды үйренеміз. MediaLab — өсу орталығы.
+                    </p>
+                </div>
+                <div class="pillar-card fade-in" style="animation-delay: 0.4s;">
+                    <span class="pillar-icon">🤝</span>
+                    <h3 class="pillar-title">ҚАУЫМДАСТЫҚ</h3>
+                    <p class="pillar-text">
+                        Оқушылар, мұғалімдер, ата-аналар — бәріміз бірігеміз. MediaLab — 
+                        бұл біздің ортақ алаңымыз, бірлік пен сенім кеңістігі.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Manifesto Section -->
+    <section class="manifesto">
+        <div class="manifesto-content fade-in">
+            <p class="manifesto-quote">
+                "Өзіңді өзгерту арқылы — әлемді өзгерт!"
+            </p>
+            <p class="manifesto-author">— MediaLab манифесті</p>
+        </div>
+    </section>
+
+    <!-- Principles Section -->
+    <section class="section">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <div class="section-tag">Біздің құндылықтар</div>
+                <h2 class="section-title">12 Принцип</h2>
+                <p class="section-description">
+                    MediaLab жұмысы 12 негізгі принципке негізделген. Бұл принциптер — 
+                    біздің күнделікті жұмысымыздың, қарым-қатынасымыздың және шешімдеріміздің негізі.
+                </p>
+            </div>
+
+            <div class="principles-grid">
+                <div class="principle-card fade-in">
+                    <span class="principle-icon">🎤</span>
+                    <h3 class="principle-title">Дауыс</h3>
+                    <p class="principle-text">Әр баланың естілу құқығы. Әр пікір маңызды.</p>
+                </div>
+                <div class="principle-card fade-in">
+                    <span class="principle-icon">🤝</span>
+                    <h3 class="principle-title">Сенім</h3>
+                    <p class="principle-text">Қауіпсіз және ашық кеңістік құру.</p>
+                </div>
+                <div class="principle-card fade-in">
+                    <span class="principle-icon">📈</span>
+                    <h3 class="principle-title">Өсу</h3>
+                    <p class="principle-text">Үнемі даму мен өзін-өзі жетілдіру.</p>
+                </div>
+                <div class="principle-card fade-in">
+                    <span class="principle-icon">⚖️</span>
+                    <h3 class="principle-title">Теңдік</h3>
+                    <p class="principle-text">Бәріміз теңбіз — тек серіктестік.</p>
+                </div>
+                <div class="principle-card fade-in">
+                    <span class="principle-icon">💡</span>
+                    <h3 class="principle-title">Креативтілік</h3>
+                    <p class="principle-text">Идеяларды бағалау, эксперименттер қолдау.</p>
+                </div>
+                <div class="principle-card fade-in">
+                    <span class="principle-icon">✅</span>
+                    <h3 class="principle-title">Шындық</h3>
+                    <p class="principle-text">Факт-чекинг мәдениеті, ақпаратқа жауапкершілік.</p>
+                </div>
+                <div class="principle-card fade-in">
+                    <span class="principle-icon">🎨</span>
+                    <h3 class="principle-title">Сұлулық</h3>
+                    <p class="principle-text">Сапалы контент — біздің беделіміз.</p>
+                </div>
+                <div class="principle-card fade-in">
+                    <span class="principle-icon">📋</span>
+                    <h3 class="principle-title">Жауапкершілік</h3>
+                    <p class="principle-text">Әрбір сөз бен іс үшін жауапты болу.</p>
+                </div>
+                <div class="principle-card fade-in">
+                    <span class="principle-icon">🔗</span>
+                    <h3 class="principle-title">Бірлік</h3>
+                    <p class="principle-text">Мықты және біртұтас команда болу.</p>
+                </div>
+                <div class="principle-card fade-in">
+                    <span class="principle-icon">🏃</span>
+                    <h3 class="principle-title">Тұрақтылық</h3>
+                    <p class="principle-text">Жүйелі жұмыс пен қиындықты жеңу.</p>
+                </div>
+                <div class="principle-card fade-in">
+                    <span class="principle-icon">🚀</span>
+                    <h3 class="principle-title">Болашақ</h3>
+                    <p class="principle-text">Ертеңгі күнге бүгіннен әзірлену.</p>
+                </div>
+                <div class="principle-card fade-in">
+                    <span class="principle-icon">🏛️</span>
+                    <h3 class="principle-title">Мұра</h3>
+                    <p class="principle-text">Алаш идеясын жалғастыру.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Radio Section -->
+    <section id="radio" class="radio-section section">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <div class="section-tag">MediaLab FM</div>
+                <h2 class="section-title">Мектептің дыбысы</h2>
+                <p class="section-description">
+                    Әр дүйсенбі мен жұма күні — жаңа эфир! Жаңалықтар, интервью, 
+                    қызықты фактілер және көңілді музыка.
+                </p>
+            </div>
+
+            <div class="audio-player fade-in">
+                <div class="player-header">
+                    <h3 class="player-title">Соңғы эфир: "Аптаның басталуы"</h3>
+                    <p class="player-date">5 ақпан 2026 • 08:00</p>
+                </div>
+                <div class="player-controls">
+                    <button class="play-button">▶</button>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+                <div class="time-display">
+                    <span>2:15</span>
+                    <span>6:30</span>
+                </div>
+            </div>
+
+            <div class="schedule-grid">
+                <div class="schedule-card fade-in">
+                    <h3 class="schedule-day">Дүйсенбі</h3>
+                    <p class="schedule-time">08:00</p>
+                    <ul class="schedule-items">
+                        <li>Апта дәйексөзі</li>
+                        <li>Апта анонсы</li>
+                        <li>Жетістіктер</li>
+                        <li>Бұл қызық: мифтарды жоққа шығару</li>
+                        <li>Әлеуметтік желі опросы</li>
+                        <li>Ұлы тұлғалардың туған күні</li>
+                        <li>Жылы лебіз</li>
+                    </ul>
+                </div>
+                <div class="schedule-card fade-in" style="animation-delay: 0.2s;">
+                    <h3 class="schedule-day">Жұма</h3>
+                    <p class="schedule-time">07:45</p>
+                    <ul class="schedule-items">
+                        <li>Апта қорытындысы</li>
+                        <li>Сұхбаттар</li>
+                        <li>Пайдалы толқын (кітап, фильм)</li>
+                        <li>Өнерің өрге жүзсін</li>
+                        <li>Ашық микрофон</li>
+                        <li>Келесі аптаға анонс</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newspaper Section -->
+    <section id="newspaper" class="newspaper-section section">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <div class="section-tag">"Мектеп үні"</div>
+                <h2 class="section-title">Біздің газетіміз</h2>
+                <p class="section-description">
+                    Ай сайын шығатын мектеп басылымы. Жаңалықтар, интервью, 
+                    білім мазмұны, оқушылар шығармашылығы.
+                </p>
+            </div>
+
+            <div class="newspaper-showcase">
+                <div class="newspaper-cover fade-in">
+                    <div class="cover-header">
+                        <div class="cover-logo">МЕКТЕП ҮНІ</div>
+                        <div class="cover-issue">№5 • Ақпан 2026</div>
+                    </div>
+                    <div class="cover-image">📰</div>
+                    <div class="cover-headlines">
+                        <p class="cover-headline">Мектебіміз облыстық олимпиадада жеңімпаз!</p>
+                        <p style="margin-top: 1rem; font-size: 0.95rem; color: #666;">
+                            Қазақ тілі мен әдебиет, математика және физика пәндерінен 
+                            біздің оқушылар жоғары нәтижелер көрсетті...
+                        </p>
+                    </div>
+                </div>
+
+                <div class="newspaper-info fade-in">
+                    <h3 class="info-title">Газетте не бар?</h3>
+                    <p class="info-text">
+                        Әр нөмірде — мектеп өміріндегі маңызды оқиғалар, оқушылар мен 
+                        мұғалімдермен интервью, танымдық мақалалар, шығармашылық бөлім.
+                    </p>
+                    <ul class="categories-list">
+                        <li>
+                            <span>📰</span>
+                            <span>Мектеп жаңалықтары</span>
+                        </li>
+                        <li>
+                            <span>🎤</span>
+                            <span>Интервью және сұхбаттар</span>
+                        </li>
+                        <li>
+                            <span>📚</span>
+                            <span>Білім және өмір</span>
+                        </li>
+                        <li>
+                            <span>🎨</span>
+                            <span>Шығармашылық</span>
+                        </li>
+                        <li>
+                            <span>🎲</span>
+                            <span>Ойын-сауық және пайдалы</span>
+                        </li>
+                    </ul>
+                    <a href="#" class="btn btn-primary">📥 PDF жүктеу</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="team-section section">
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <div class="section-tag">Біздің команда</div>
+                <h2 class="section-title">MediaLab тобы</h2>
+                <p class="section-description">
+                    Біз — шығармашылық, жауапкершілік пен көшбасшылықты үйренетін 
+                    оқушылар тобымыз. Әркім өз орнын, дауысын және мақсатын табады.
+                </p>
+            </div>
+
+            <div class="team-grid">
+                <div class="team-card fade-in">
+                    <div class="team-avatar">👨‍🏫</div>
+                    <div class="team-info">
+                        <h3 class="team-name">Хақназар Талғатұлы</h3>
+                        <p class="team-role">Жетекші</p>
+                        <p class="team-class">Teach For Qazaqstan</p>
+                    </div>
+                </div>
+                <div class="team-card fade-in" style="animation-delay: 0.1s;">
+                    <div class="team-avatar">📰</div>
+                    <div class="team-info">
+                        <h3 class="team-name">Бас редактор</h3>
+                        <p class="team-role">Газет бөлімі</p>
+                        <p class="team-class">10-11 сынып</p>
+                    </div>
+                </div>
+                <div class="team-card fade-in" style="animation-delay: 0.2s;">
+                    <div class="team-avatar">🎙️</div>
+                    <div class="team-info">
+                        <h3 class="team-name">Бас редактор</h3>
+                        <p class="team-role">Радио бөлімі</p>
+                        <p class="team-class">10-11 сынып</p>
+                    </div>
+                </div>
+                <div class="team-card fade-in" style="animation-delay: 0.3s;">
+                    <div class="team-avatar">✍️</div>
+                    <div class="team-info">
+                        <h3 class="team-name">Журналистер</h3>
+                        <p class="team-role">Мақалалар, интервью</p>
+                        <p class="team-class">8-11 сынып</p>
+                    </div>
+                </div>
+                <div class="team-card fade-in" style="animation-delay: 0.4s;">
+                    <div class="team-avatar">🎨</div>
+                    <div class="team-info">
+                        <h3 class="team-name">Дизайнерлер</h3>
+                        <p class="team-role">Визуалды мазмұн</p>
+                        <p class="team-class">8-11 сынып</p>
+                    </div>
+                </div>
+                <div class="team-card fade-in" style="animation-delay: 0.5s;">
+                    <div class="team-avatar">📱</div>
+                    <div class="team-info">
+                        <h3 class="team-name">SMM-менеджерлер</h3>
+                        <p class="team-role">Әлеуметтік желілер</p>
+                        <p class="team-class">8-11 сынып</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-content fade-in">
+            <h2 class="cta-title">Өз дауысыңды бөліс!</h2>
+            <p class="cta-text">
+                MediaLab-та әр ойдың орны бар. Мақала жаз, идеяңды айт, 
+                не радиоға қосыл — біз сені күтеміз!
+            </p>
+            <div class="hero-cta">
+                <a href="#" class="btn btn-primary">✍️ Мақала жіберу</a>
+                <a href="#contact" class="btn btn-secondary">📧 Хабарласу</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>MediaLab</h3>
+                <p style="color: rgba(255,255,255,0.8); line-height: 1.8;">
+                    №12 ЖОББМ-нің медиа орталығы. Оқушылардың дауысы мен 
+                    шығармашылығы өрлейтін алаң.
+                </p>
+                <div class="social-links">
+                    <a href="https://instagram.com/medialab.12" class="social-icon" target="_blank">📸</a>
+                    <a href="https://t.me/medialabsatbayev" class="social-icon" target="_blank">✈️</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Навигация</h3>
+                <ul class="footer-links">
+                    <li><a href="#home">Басты бет</a></li>
+                    <li><a href="#about">MediaLab туралы</a></li>
+                    <li><a href="#radio">MediaLab FM</a></li>
+                    <li><a href="#newspaper">"Мектеп үні" газеті</a></li>
+                    <li><a href="#team">Команда</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Байланыс</h3>
+                <ul class="footer-links">
+                    <li>📧 medialab.12@gmail.com</li>
+                    <li>📸 @medialab.12</li>
+                    <li>✈️ @medialabsatbayev</li>
+                    <li>📍 Балқаш қ., №12 ЖОББМ</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Серіктестер</h3>
+                <ul class="footer-links">
+                    <li>Teach For Qazaqstan</li>
+                    <li>№12 ЖОББМ</li>
+                    <li>Балқаш қаласы</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025-2026 MediaLab — №12 ЖОББМ | Барлық құқықтар қорғалған</p>
+            <p style="margin-top: 0.5rem; opacity: 0.6;">
+                "Дауысы жоқ мектеп — бұл жай ғана ғимарат"
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Loading animation
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loadingOverlay').classList.add('hidden');
+            }, 1000);
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Play button animation
+        const playButton = document.querySelector('.play-button');
+        let isPlaying = false;
+
+        playButton.addEventListener('click', () => {
+            isPlaying = !isPlaying;
+            playButton.textContent = isPlaying ? '⏸' : '▶';
+            playButton.style.background = isPlaying ? '#FFD700' : '#C00000';
+            
+            if (isPlaying) {
+                // Simulate progress
+                let progress = 35;
+                const interval = setInterval(() => {
+                    if (!isPlaying || progress >= 100) {
+                        clearInterval(interval);
+                        if (progress >= 100) {
+                            isPlaying = false;
+                            playButton.textContent = '▶';
+                            playButton.style.background = '#C00000';
+                            document.querySelector('.progress-fill').style.width = '0%';
+                        }
+                        return;
+                    }
+                    progress += 0.5;
+                    document.querySelector('.progress-fill').style.width = progress + '%';
+                }, 100);
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        mobileMenuToggle.addEventListener('click', () => {
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '100%';
+                navLinks.style.left = '0';
+                navLinks.style.right = '0';
+                navLinks.style.background = 'rgba(26, 26, 46, 0.98)';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.padding = '2rem';
+                navLinks.style.gap = '1.5rem';
+            }
+        });
+
+        // Add parallax effect to hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero-background');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+
+        // Add hover effect to cards
+        document.querySelectorAll('.pillar-card, .team-card, .principle-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Console easter egg
+        console.log('%cMediaLab — мұнда болашақ дыбысталады! 🎙️', 
+            'color: #FFD700; font-size: 24px; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);');
+        console.log('%cБіздің командаға қосылғыңыз келе ме? medialab.12@gmail.com', 
+            'color: #2E5C8A; font-size: 14px;');
+    </script>
+</body>
+</html>
